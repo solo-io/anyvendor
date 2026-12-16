@@ -1,0 +1,6 @@
+changelog:
+  - type: NON_USER_FACING
+    resolvesIssue: false
+    description: >-
+      The code-generation check uses the job token instead of the org-wide
+      personal access token, which is removed on 2026-12-18.
