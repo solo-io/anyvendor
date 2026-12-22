@@ -6,6 +6,9 @@ on:
       - 'master'
   pull_request: { }
 
+permissions:
+  contents: read
+
 jobs:
   check-code-gen:
     name: check-code-gen
@@ -29,7 +32,7 @@ jobs:
           repo-token: ${{ secrets.GITHUB_TOKEN }}
       - name: Check code gen
         env:
-          GITHUB_TOKEN: ${{ secrets.PERSONAL_ACCESS_TOKEN }}
+          GITHUB_TOKEN: ${{ github.token }}
         run: |
           ./ci/check-code-gen.sh
 
